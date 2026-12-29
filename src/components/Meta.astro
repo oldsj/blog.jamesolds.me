@@ -6,6 +6,6 @@ const { tags, date } = post.data;
 ---
 
 <div class="post-meta">
-  <time datetime={date}>{day(post)}</time>
+  <time datetime={date}>{day(date)}</time>
   {tags.length > 0 && <>{' | Tags: '}{tags.map((tag, i) => <>{i > 0 && ', '}<a href={`/tags/${tag}/`}>{tag}</a></>)}</>}
 </div>

@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import { address, date, type Note } from '../lib/notes';
+import { day } from '../lib/posts';
+
+const { notes } = Astro.props as { notes: Note[] };
+const items = await Promise.all(notes.map(async (note) => ({ note, Content: (await render(note)).Content })));
+---
+
+{
+  items.map(({ note, Content }) => (
+    <article class="note">
+      <div class="post-meta">
+        <a href={address(note)}>
+          <time datetime={date(note)}>{day(date(note))}</time>
+        </a>
+      </div>
+      <div class="post-content">
+        <Content />
+      </div>
+    </article>
+  ))
+}

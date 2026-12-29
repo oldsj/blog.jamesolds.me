@@ -1,7 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import NoteList from '../components/NoteList.astro';
 import PostList from '../components/PostList.astro';
+import { allNotes } from '../lib/notes';
 import { allPosts } from '../lib/posts';
+
+const notes = (await allNotes()).slice(0, 3);
 ---
 
-<Base><PostList posts={await allPosts()} /></Base>
+<Base>{notes.length > 0 && (
+    <section class="notes">
+      <h2>Notes</h2>
+      <NoteList notes={notes} />
+      <p><a href="/note/">All notes</a> | <a href="/note/index.xml">RSS feed of the notes</a></p>
+    </section>
+  )}<PostList posts={await allPosts()} /></Base>

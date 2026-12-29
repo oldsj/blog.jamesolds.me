@@ -1,0 +1,24 @@
+---
+// The list at /note/ and each note's own page. One file, so that with no notes neither is built.
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { allNotes, text } from '../../lib/notes';
+
+export async function getStaticPaths() {
+  const notes = await allNotes();
+  if (notes.length === 0) return [];
+  const list = { params: { name: undefined }, props: { notes } };
+  return [list, ...notes.map((note) => ({ params: { name: note.id }, props: { notes: [note] } }))];
+}
+
+const { notes } = Astro.props;
+const note = Astro.params.name ? notes[0] : undefined;
+---
+
+<Base title={note ? text(note, 60) : 'Notes'} description={note && text(note)} article={!!note}>
+  {!note && <h2>Notes</h2>}
+  <NoteList notes={notes} />
+  <nav class="post-nav">
+    {note ? <a href="/note/">&larr; All notes</a> : <a href="/note/index.xml">RSS feed of the notes</a>}
+  </nav>
+</Base>

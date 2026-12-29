@@ -1,0 +1,25 @@
+.notes {
+    margin-bottom: 3em;
+    border-bottom: 1px solid #eee;
+}
+
+.note {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 1.5em;
+}
+
+.note .post-meta {
+    margin-bottom: 0.3em;
+}
+
+.note p {
+    margin: 0 0 0.6em;
+}
+
+@media (max-width: 600px) {
+    .header .header-nav {
+        flex-wrap: wrap;
+        gap: 0.3em 0.5em;
+    }
+}
