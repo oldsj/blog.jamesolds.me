@@ -23,25 +23,17 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      # The version that built the site that is live. Its checksum is from Hugo's release page.
-      HUGO: 0.147.9
-      SHA256: 96d367bc839b170cfc34470e41844594f4b7846a39e87850b2cb1f8c81b0d11b
-      HUGO_ENABLEGITINFO: "true"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
-      - name: Get Hugo
-        run: |
-          curl -fsSL --retry 5 -o "$RUNNER_TEMP/hugo.tar.gz" \
-            "https://github.com/gohugoio/hugo/releases/download/v$HUGO/hugo_${HUGO}_linux-amd64.tar.gz"
-          echo "$SHA256  $RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
-      - run: '"$RUNNER_TEMP/hugo"'
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
       - name: Send it to the release Worker
         if: github.event_name == 'push'
-        run: node .github/send.mjs https://releaser.jamesolds.workers.dev blog public
+        run: node .github/send.mjs https://releaser.jamesolds.workers.dev blog dist

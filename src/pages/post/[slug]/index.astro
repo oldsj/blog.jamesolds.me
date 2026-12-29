@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Meta from '../../../components/Meta.astro';
+import { allPosts, summary, url } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, summary: hook, image } = post.data;
+const { Content } = await render(post);
+const hasDiagram = post.body?.includes('```mermaid');
+---
+
+<Base {title} description={summary(post)} image={image && url(post) + image} article>
+  <article class="post">
+    <header>
+      <h1>{title}</h1>
+      <Meta post={post} />
+    </header>
+    {hook && <p class="post-hook">{hook}</p>}
+    <div class="post-content"><Content /></div>
+  </article>
+  <nav class="post-nav"><a href="/">&larr; Back to posts</a></nav>
+</Base>
+{
+  hasDiagram && (
+    <script>
+      import '../../../lib/diagrams';
+    </script>
+  )
+}

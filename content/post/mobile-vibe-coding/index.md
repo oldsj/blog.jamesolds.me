@@ -1,31 +1,8 @@
 ---
-# Documentation: https://sourcethemes.com/academic/docs/managing-content/
-
 title: "Mobile Vibe Coding: Taking AI Agents Anywhere"
-subtitle: ""
+date: "2025-06-26T17:18:50Z"
 summary: "Experimenting with mobile development setups using VMs, Zellij sessions, and SSH clients to code from anywhere."
-authors: []
 tags: ["development", "mobile", "ssh", "zellij", "remote-work"]
-categories: ["Development"]
-date: 2025-06-26T17:18:50Z
-lastmod: 2025-06-26T17:18:50Z
-featured: false
-draft: false
-
-# Featured image
-# To use, add an image named `featured.jpg/png` to your page's folder.
-# Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
-image:
-  caption: ""
-  focal_point: ""
-  preview_only: false
-
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
-projects: []
 ---
 
 I started experimenting with mobile development setups yesterday, inspired by an article I read called ["You Are The Main Thread"](https://claudelog.com/mechanics/you-are-the-main-thread/) that got me thinking about parallel processing and opportunity costs. The basic idea is that with how good AI agents are getting, you should have them running in the background doing meaningful work and delivering value to you. Mobile access enables that.

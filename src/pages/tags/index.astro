@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allTags } from '../../lib/posts';
+
+const tags = await allTags();
+---
+
+<Base title="Tags">
+  <ul class="post-list">
+    {[...tags].map(([tag, posts]) => <li><a href={`/tags/${tag}/`}>{tag}</a> ({posts.length})</li>)}
+  </ul>
+</Base>
