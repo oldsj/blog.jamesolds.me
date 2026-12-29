@@ -32,9 +32,17 @@ An unknown field stops the build. There are no drafts: this repository is public
 
 ## Release
 
-A merge to `main` builds the site and sends it to a release Worker (`.github/workflows/release.yml`). That makes a version which
-isn't live, and asks me. One tap puts it live, and one more takes it back. A pull request only checks that the site builds. A post
-with a mistake stops the build, and the site stays as it was. There is no key in this repository or in its settings.
+Two kinds of merges to `main` ask for a release (`.github/workflows/release.yml`):
+
+- a change to a post, in `content/post/`
+- a line in `.github/batch.md`, which says that a batch of other work is finished: one plain line for each batch, the newest on top.
+  The first batch makes the file
+
+Either one builds all of `main` and sends it to a release Worker. That makes a version which isn't live, and asks me. One tap puts
+it live, and one more takes it back. Any other merge waits for the next of these two, so unfinished work stays off `main`.
+
+A pull request only checks that the site builds. A post with a mistake stops the build, and the site stays as it was. There is no
+key in this repository or in its settings.
 
 The site is on the Cloudflare Worker `blog`. A release brings only pages: settings, such as `not_found_handling`, stay as they are on
 the live Worker, and `wrangler.jsonc` doesn't change them.

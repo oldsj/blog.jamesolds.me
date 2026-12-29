@@ -77,7 +77,7 @@ async function post(path, body) {
   });
   const said = await answer.text();
   if (answer.ok) return said ? JSON.parse(said) : undefined;
-  const passes = /"(busy|no_answer|github_unavailable|something_else_is_live)"/.test(said);
+  const passes = /"(busy|no_answer|github_unavailable|something_else_is_live|not_there)"/.test(said);
   throw new (passes ? Later : Error)(
     `The release Worker said ${answer.status} to ${path}: ${said}`,
   );
