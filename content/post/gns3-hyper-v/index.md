@@ -1,17 +1,6 @@
 ---
-#tags: [ "ccie", "lab"]
-date: 2017-01-22T21:14:02-06:00
 title: "GNS3 VM On Hyper-V"
-# List format.
-#   0 = Simple
-#   1 = Detailed
-#   2 = Stream
-list_format: 2
-authors:
-- jamesolds
-
-aliases:
-- /tutorial/gns3-hyper-v/
+date: "2017-01-22T21:14:02-06:00"
 ---
 
 With Windows 10 Pro, you have the option of using a Windows native hypervisor called Hyper-V. It's included with the OS so you

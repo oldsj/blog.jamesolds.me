@@ -22,6 +22,7 @@ const TYPES = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".service": "text/plain; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
   ".json": "application/json",
   ".map": "application/json",

@@ -1,8 +1,6 @@
 ---
-date: 2020-08-13T16:55:46-04:00
 title: "Xonsh: Using a Python Shell to Manage AWS Snapshots"
-authors: 
-- jamesolds
+date: "2020-08-13T16:55:46-04:00"
 ---
 
 This sprint I have a ticket from the security team to investigate unencrypted snapshots in our AWS account and either encrypt them or delete them if no longer needed.

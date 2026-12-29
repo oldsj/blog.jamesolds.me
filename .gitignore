@@ -1,7 +1,5 @@
-# IDEs
-.idea/
-
-# Hugo
-resources/
-public/
-.hugo_build.lock
+.DS_Store
+.playwright-mcp/
+node_modules/
+dist/
+.astro/
