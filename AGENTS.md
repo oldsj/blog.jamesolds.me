@@ -4,7 +4,7 @@
 or DNS setting.
 
 **Ask for a release only when a batch of work is finished.** Merge what is ready, and add its line to `.github/batch.md` with the last
-merge of the batch. A post of James's is a batch by itself. At most one release waits for James at a time.
+merge of the batch. A post or a note of James's is a batch by itself. At most one release waits for James at a time.
 
 **James writes every post and note.** No drafts, outlines or suggested text unless James asks.
 

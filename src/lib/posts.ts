@@ -25,22 +25,29 @@ export async function allTags(): Promise<Map<string, Post[]>> {
   return new Map([...tags].sort(([a], [b]) => a.localeCompare(b)));
 }
 
-/** The day the post was written where it was written, whatever zone the build runs in. */
-export function day(post: Post): string {
-  const written = new Date(`${post.data.date.slice(0, 10)}T00:00:00Z`);
+/** The day something was written where it was written, whatever zone the build runs in. */
+export function day(date: string): string {
+  const written = new Date(`${date.slice(0, 10)}T00:00:00Z`);
   return written.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 }
 
 const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" };
 
-/** The post's own summary, or its opening paragraphs cut at a word. */
-export function summary(post: Post, length = 200): string {
-  if (post.data.summary) return post.data.summary;
-  const text = [...(post.rendered?.html ?? '').matchAll(/<p>(.*?)<\/p>/gs)]
-    .map(([, p]) => p.replace(/<[^>]+>/g, ''))
-    .join(' ')
+/** The opening words of some HTML as plain text, cut at a word. */
+export function opening(html: string, length: number): string {
+  const text = html
+    .replace(/<[^>]+>/g, '')
     .replace(/&(#?\w+);/g, (all, name) => entities[name] ?? all)
     .replace(/\s+/g, ' ')
     .trim();
-  return text.length <= length ? text : `${text.slice(0, text.lastIndexOf(' ', length))}…`;
+  if (text.length <= length) return text;
+  const space = text.lastIndexOf(' ', length);
+  return `${text.slice(0, space > 0 ? space : length)}…`; // a long address has no space
+}
+
+/** The post's own summary, or its opening paragraphs. */
+export function summary(post: Post, length = 200): string {
+  if (post.data.summary) return post.data.summary;
+  const paragraphs = [...(post.rendered?.html ?? '').matchAll(/<p>(.*?)<\/p>/gs)].map(([, p]) => p);
+  return opening(paragraphs.join(' '), length);
 }
