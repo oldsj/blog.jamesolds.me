@@ -1,10 +1,15 @@
-# Builds the site. On main it also sends it to the release Worker, which makes a version that isn't live and waits for
-# James's yes in Review. This job has no key: GitHub signs which repository, branch and workflow it is.
+# Builds the site for every pull request. On main, a new post or a finished batch also goes to the release Worker, which
+# makes a version that isn't live and waits for James's yes in Review. This job has no key: GitHub signs which repository,
+# branch and workflow it is.
 name: Release
 
 on:
   push:
     branches: [main]
+    # Anything else that is merged waits for one of these two. Either one sends all of main as it is then.
+    paths:
+      - content/post/**
+      - .github/batch.md
   pull_request:
 
 permissions:
